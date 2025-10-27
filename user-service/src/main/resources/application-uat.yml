@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+# SWAGGER ENABLED FOR UAT ENVIRONMENT
+springdoc:
+  api-docs:
+    enabled: true  # ENABLED in UAT
+    path: /api-docs
+  swagger-ui:
+    enabled: true  # ENABLED in UAT
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+# API Information for UAT
+api:
+  version: 1.0.0-UAT
+  title: Multi-Module REST API - UAT
+  description: UAT Environment - API Documentation is ENABLED and secured with token-based authentication
+  server:
+    url: https://uat-api.example.com
+    description: UAT Server
+
+# Security - Token-based authentication required
+jwt:
+  secret: ${JWT_SECRET_UAT:uat-specific-secret-key-for-testing-123456789}
+  expiration: 86400000 # 24 hours
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+  file:
+    name: logs/application-uat.log
+
+# Feature Flags
+features:
+  swagger:
+    enabled: true
+    secured: true
+  documentation:
+    public: true
+    token-required: true

@@ -1,0 +1,73 @@
+server:
+  port: 8080
+  ssl:
+    enabled: true  # Enable SSL in production
+    # key-store: classpath:keystore.p12
+    # key-store-password: ${SSL_KEYSTORE_PASSWORD}
+    # key-store-type: PKCS12
+
+# SWAGGER DISABLED FOR PRODUCTION ENVIRONMENT
+springdoc:
+  api-docs:
+    enabled: false  # DISABLED in PRODUCTION
+  swagger-ui:
+    enabled: false  # DISABLED in PRODUCTION
+
+# API Information for Production
+api:
+  version: 1.0.0
+  title: Multi-Module REST API - Production
+  description: Production Environment - API Documentation is DISABLED for security
+  server:
+    url: https://api.example.com
+    description: Production Server
+
+# Security - Strong JWT configuration
+jwt:
+  secret: ${JWT_SECRET_PROD}  # Must be provided via environment variable
+  expiration: 3600000 # 1 hour in production (more secure)
+
+# Mail Configuration - Production SMTP
+spring:
+  mail:
+    host: ${PROD_SMTP_HOST}
+    port: ${PROD_SMTP_PORT}
+    username: ${PROD_SMTP_USERNAME}
+    password: ${PROD_SMTP_PASSWORD}
+
+# Microsoft Graph - Production credentials
+microsoft:
+  graph:
+    client-id: ${PROD_GRAPH_CLIENT_ID}
+    tenant-id: ${PROD_GRAPH_TENANT_ID}
+    client-secret: ${PROD_GRAPH_CLIENT_SECRET}
+
+# Logging - Production level
+logging:
+  level:
+    root: WARN
+    com.example: INFO
+    org.springframework: WARN
+  file:
+    name: /var/log/app/application-prod.log
+    max-size: 100MB
+    max-history: 30
+
+# Feature Flags
+features:
+  swagger:
+    enabled: false  # CRITICAL: Swagger disabled in production
+    secured: false
+  documentation:
+    public: false
+    token-required: false
+
+# Production-specific settings
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics  # Limited endpoints in production
+  endpoint:
+    health:
+      show-details: when-authorized  # Hide details from public
